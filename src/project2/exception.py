@@ -1,5 +1,5 @@
 import traceback
-import logging
+from project2.logger import logging
 
 def format_error_message(error: Exception) -> str:
     tb = traceback.extract_tb(error.__traceback__)[-1]
