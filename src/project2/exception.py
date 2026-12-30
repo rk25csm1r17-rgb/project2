@@ -1,4 +1,5 @@
 import traceback
+import logging
 
 def format_error_message(error: Exception) -> str:
     tb = traceback.extract_tb(error.__traceback__)[-1]
@@ -15,3 +16,12 @@ class CustomException(Exception):
 
     def __str__(self) -> str:
         return self.error_message
+
+if __name__ == '__main__':
+    try:
+        a = 1 / 0
+    except Exception as error:
+        logging.info("Divide by zero")
+        raise CustomException(error)
+
+
