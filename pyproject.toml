@@ -13,6 +13,8 @@ dependencies = [
     "numpy>=2.6.0",
     "pandas>=3.1.2",
     "scikit-learn>=1.10.0",
+    "seaborn",
+    "setuptools>=84.2.1",
 ]
 
 [project.scripts]
@@ -21,3 +23,11 @@ project2 = "project2:main"
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
+
+[tool.uv.workspace]
+members = [
+    "seaborn",
+]
+
+[tool.uv.sources]
+seaborn = { workspace = true }
